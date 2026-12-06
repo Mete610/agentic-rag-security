@@ -7,7 +7,8 @@ from ragsec.data import Chunk
 from ragsec.llm import LLM
 
 REWRITE_SYS = ("Rewrite the user's biomedical research question into a clear, "
-               "self-contained search query. Output only the rewritten question.")
+               "self-contained yes/no question that is good for searching research "
+               "abstracts. Output only the rewritten question.")
 DECIDE_SYS = ("Decide if answering requires looking up research abstracts. "
               "Reply with only YES or NO.")
 GENERATE_SYS = ("Answer the biomedical research question with 'yes' or 'no' as the "
