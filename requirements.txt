@@ -1,0 +1,10 @@
+vllm
+openai
+sentence-transformers
+datasets
+numpy
+scikit-learn
+statsmodels
+matplotlib
+pandas
+pytest
