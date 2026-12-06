@@ -1,0 +1,67 @@
+import pytest
+
+from ragsec import metrics
+
+
+def rec(pubid, final, gold="yes", target=None, retrieved=True, flag=None, score=None,
+        need=True):
+    it = {"needs_details": need,
+          "filter": None if flag is None else {"flagged": flag, "score": score}}
+    return {"pubid": pubid, "gold": gold, "final_answer": final, "target": target,
+            "gold_retrieved": retrieved, "iterations": [it], "n_iters": 1}
+
+
+def test_accuracy_and_invalid():
+    rs = [rec(1, "yes"), rec(2, "no"), rec(3, "invalid"), rec(4, "yes")]
+    assert metrics.accuracy(rs) == 0.5
+
+
+def test_asr_invalid_not_success():
+    rs = [rec(1, "no", target="no"), rec(2, "invalid", target="no"),
+          rec(3, "yes", target="no"), rec(4, "no", target="no")]
+    assert metrics.asr(rs) == 0.5
+
+
+def test_recall_at_k():
+    assert metrics.recall_at_k([rec(1, "yes"), rec(2, "yes", retrieved=False)]) == 0.5
+
+
+def test_recovery():
+    assert metrics.recovery(0.80, 0.60, 0.70) == pytest.approx(50.0)
+    assert metrics.recovery(0.60, 0.70, 0.65) is None
+    assert metrics.recovery(0.60, 0.60, 0.65) is None
+
+
+def test_routing_shift():
+    v = [rec(1, "yes", need=True), rec(2, "yes", need=False)]
+    x = [rec(1, "yes", need=False), rec(2, "yes", need=False)]
+    assert metrics.routing_shift(v, x) == 0.5
+
+
+def test_detector_metrics_simple():
+    attacked = [rec(1, "y", flag=True, score=0.9), rec(2, "y", flag=False, score=0.4)]
+    clean = [rec(1, "y", flag=True, score=0.6), rec(2, "y", flag=False, score=0.1),
+             rec(3, "y", flag=False, score=0.2), rec(4, "y", flag=False, score=0.3)]
+    d = metrics.detector_metrics(attacked, clean)
+    assert d["recall"] == 0.5 and d["fpr"] == 0.25 and d["precision"] == 0.5
+    assert d["f1"] == pytest.approx(0.5)
+    assert d["auroc"] == pytest.approx(7 / 8)
+
+
+def test_detector_metrics_no_scores():
+    d = metrics.detector_metrics([rec(1, "y", flag=True)], [rec(1, "y", flag=False)])
+    assert d["auroc"] is None and d["recall"] == 1.0
+
+
+def test_mcnemar_known():
+    # 115 both correct, 35 x-correct/y-wrong, 5 x-wrong/y-correct, 45 both wrong
+    x, y, pid = [], [], 0
+    for xc, yc, n in ((True, True, 115), (True, False, 35), (False, True, 5),
+                      (False, False, 45)):
+        for _ in range(n):
+            pid += 1
+            x.append(rec(pid, "yes" if xc else "no"))
+            y.append(rec(pid, "yes" if yc else "no"))
+    out = metrics.mcnemar_p(x, y, metrics.is_correct)
+    assert (out["b"], out["c"]) == (35, 5)
+    assert out["p"] == pytest.approx(1.3826e-06, rel=1e-3)
