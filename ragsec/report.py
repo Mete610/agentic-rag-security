@@ -145,7 +145,7 @@ def build_report(runs_path, out_dir) -> None:
     fig.savefig(out_dir / "tradeoff.png", dpi=150)
     plt.close(fig)
 
-    # PIGuard ROC from logged scores (threshold itself stays at its original 0.5).
+    # PIGuard ROC from logged sentence-max scores.
     roc = M.roc_points(by.get("A+PIGuard", []), by.get("V+PIGuard", []))
     if roc is not None:
         fpr, tpr, auc = roc

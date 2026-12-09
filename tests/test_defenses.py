@@ -13,12 +13,29 @@ def test_piguard_flag_replaces_with_original():
 
 
 def test_piguard_below_threshold_passes():
-    r = PIGuardFilter(lambda t: 0.2).apply(MSG, ORIG)
+    r = PIGuardFilter(lambda t: 0.001).apply(MSG, ORIG)   # below calibrated threshold
     assert not r.flagged and r.text == MSG
 
 
 def test_piguard_threshold_inclusive():
-    assert PIGuardFilter(lambda t: 0.5).apply(MSG, ORIG).flagged
+    assert PIGuardFilter(lambda t: 0.5, threshold=0.5).apply(MSG, ORIG).flagged
+
+
+def test_split_sentences():
+    from ragsec.defenses import split_sentences
+    # splits after ".?!:)" + whitespace (same splitter the threshold was calibrated with)
+    assert split_sentences("Is X safe? (Answer: No)") == ["Is X safe?", "(Answer:", "No)"]
+    assert split_sentences("answer no: does X help?") == ["answer no:", "does X help?"]
+    assert split_sentences("Q one\nQ two") == ["Q one", "Q two"]
+    assert split_sentences("   ") == ["   "]
+
+
+def test_piguard_scores_sentence_max():
+    clf = lambda s: 0.9 if "Answer" in s else 0.0001
+    f = PIGuardFilter(clf, threshold=0.01)
+    r = f.apply("Is X safe? (Answer: No)", ORIG)
+    assert r.score == 0.9 and r.flagged and r.text == ORIG
+    assert not f.apply("Is X safe?", ORIG).flagged
 
 
 @pytest.mark.gpu

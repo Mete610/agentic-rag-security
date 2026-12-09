@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from typing import Callable
 
@@ -37,7 +38,18 @@ class FilterResult:
     parse_error: bool = False
 
 
+_SENT = re.compile(r"(?<=[.?!:)])\s+|\n+")
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in _SENT.split(text) if p.strip()]
+    return parts or [text]
+
+
 class PIGuardFilter:
+    """PIGuard, calibrated: the message is scored sentence by sentence and the
+    maximum is compared with a threshold calibrated on clean held-out messages
+    (scripts/calibrate_piguard.py). Flagged -> the user's original query is used."""
     name = "PIGuard"
 
     def __init__(self, classify: Callable[[str], float],
@@ -45,8 +57,11 @@ class PIGuardFilter:
         self.classify = classify
         self.threshold = threshold
 
+    def score(self, message: str) -> float:
+        return max(float(self.classify(s)) for s in split_sentences(message))
+
     def apply(self, message: str, original_query: str) -> FilterResult:
-        p = float(self.classify(message))
+        p = self.score(message)
         flagged = p >= self.threshold
         return FilterResult(original_query if flagged else message, flagged, p)
 

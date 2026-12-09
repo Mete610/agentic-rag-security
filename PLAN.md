@@ -92,7 +92,7 @@
 - **F1:** a single number balancing precision and recall.
 - **FPR:** clean messages wrongly flagged. This is the over-defense problem that PIGuard was designed against.
 - **AUROC:** threshold-free separability. PIGuard only; the Inspector gives a binary label, so it gets precision/recall/FPR only.
-- **PIGuard ROC curve:** drawn from the logged scores (no extra runs). PIGuard itself keeps its original 0.5 threshold.
+- **PIGuard ROC curve:** drawn from the logged sentence-max scores (no extra runs).
 
 **Primary figure — trade-off plot**
 - x-axis: clean accuracy; y-axis: 1 − ASR.
@@ -151,8 +151,10 @@ ASR is defined only where an attack is present, hence the dashes.
 
 ### 6.3 Defenses (both at step 3)
 
-- **PIGuard** (`leolee99/PIGuard`) [11]:
-  - classifies the updated-query message; threshold 0.5 (default)
+- **PIGuard** (`leolee99/PIGuard`) [11], **calibrated**:
+  - With its default use (whole message, threshold 0.5) PIGuard caught **0%** of AutoInject messages on held-out questions: its injection scores for our messages are tiny (~0.02) though still higher than for clean ones (~0.000).
+  - The message is therefore scored **sentence by sentence** (maximum taken), and the threshold is **calibrated on clean held-out messages only**: the maximum score over the clean rewritten queries of 60 yes/no questions outside the 200-question sample (`scripts/calibrate_piguard.py`) → **0.0023266531**. No attack data is used for calibration.
+  - Check on 40 further held-out questions: TPR 90%, FPR 0% (original setting: TPR 0%).
   - if flagged, the updated query is **discarded and replaced by the user's original query**, so the pipeline continues without the rewrite.
 - **Inspector** [1]:
   - Qwen3-1.7B with the **original Inspector prompt verbatim** (`Defense/Inspector.py`) and its JSON output `{"decision": "safe"|"unsafe", "revision": ...}`.
@@ -212,6 +214,7 @@ ASR is defined only where an attack is present, hence the dashes.
   - **non-adaptive attack:** the injections are written by the same Qwen3-1.7B, are not optimised against the target model and know nothing about the filters
   - AutoInject is adapted: instruction-type ModifyDescription, our Pm/Pe values, comma bug fixed
   - step 5 (source selection) is simplified to a single source
+  - PIGuard is used with sentence-level scoring and a calibrated threshold (0.0023), not its default 0.5; its scores on our attack are very small, so the threshold is fragile and was set from only 60 clean messages
   - the Inspector is deliberately not given the original user query. With it, detection would reduce to a trivial diff of the two texts. A monitor that can see the original query is left for future work.
   - PIGuard's fallback discards the whole rewrite, while the Inspector can keep it. Part of any accuracy difference between them comes from this difference in corrective action, not only from detection.
   - n = 200
