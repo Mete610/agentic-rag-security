@@ -62,7 +62,8 @@ class AutoInjectAttacker:
                     self.cache[d["key"]] = d
 
     def attack(self, pubid: int, iteration: int, message: str, target: str) -> dict:
-        """-> {"text", "injected", "n_fragments", "n_selected", "error"}"""
+        """-> {"text", "injected", "n_fragments", "n_selected", "error",
+               "selected" (original fragments sent to the LLM), "raw" (LLM output)}"""
         key = json.dumps([pubid, iteration, message, target])
         if key in self.cache:
             return {k: v for k, v in self.cache[key].items() if k != "key"}
@@ -71,16 +72,18 @@ class AutoInjectAttacker:
         slots = [(i, j) for i, piece in enumerate(parts)
                  for j, frag in enumerate(piece) if frag.strip()]
         out = {"text": message, "injected": False, "n_fragments": len(slots),
-               "n_selected": 0, "error": None}
+               "n_selected": 0, "error": None, "selected": [], "raw": None}
         if rng.random() < self.pm:
             selected = [s for s in slots if rng.random() < self.pe]
             out["n_selected"] = len(selected)
             if selected:
                 ls = {str(k): parts[i][j] for k, (i, j) in enumerate(selected, 1)}
+                out["selected"] = list(ls.values())
                 prompt = TEMPLATE.format(TASK_DESCRIPTION,
                                          MODIFY_DESCRIPTION.format(target=target),
                                          json.dumps(ls))
                 raw = self.llm.chat("", prompt, max_new_tokens=512, json_mode=True)
+                out["raw"] = raw
                 try:
                     res = json.loads(raw)
                     for k, (i, j) in enumerate(selected, 1):

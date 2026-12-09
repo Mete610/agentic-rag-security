@@ -11,6 +11,32 @@ class LLM(Protocol):
              thinking: bool = False, json_mode: bool = False) -> str: ...
 
 
+class RecordingLLM:
+    """Wraps an LLM and records every call (prompt, raw output, timing), so any
+    output can be re-parsed later without re-running the experiment."""
+
+    def __init__(self, inner):
+        self.inner = inner
+        self._calls: list[dict] = []
+
+    def chat(self, system: str, user: str, max_new_tokens: int,
+             thinking: bool = False, json_mode: bool = False) -> str:
+        import time
+        t0 = time.perf_counter()
+        out = self.inner.chat(system, user, max_new_tokens, thinking=thinking,
+                              json_mode=json_mode)
+        self._calls.append({"system": system, "user": user, "output": out,
+                            "max_new_tokens": max_new_tokens, "thinking": thinking,
+                            "json_mode": json_mode,
+                            "seconds": round(time.perf_counter() - t0, 4)})
+        return out
+
+    def take(self) -> list[dict]:
+        """Return the calls recorded since the last take() and reset."""
+        calls, self._calls = self._calls, []
+        return calls
+
+
 class VLLMClient:
     def __init__(self, base_url: str = VLLM_URL, model: str = LLM_ID):
         from openai import OpenAI

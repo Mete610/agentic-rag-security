@@ -36,6 +36,7 @@ class FilterResult:
     flagged: bool
     score: float | None
     parse_error: bool = False
+    details: dict | None = None   # raw evidence for offline re-analysis
 
 
 _SENT = re.compile(r"(?<=[.?!:)])\s+|\n+")
@@ -57,13 +58,20 @@ class PIGuardFilter:
         self.classify = classify
         self.threshold = threshold
 
+    def sentence_scores(self, message: str) -> tuple[list[str], list[float]]:
+        sents = split_sentences(message)
+        return sents, [float(self.classify(s)) for s in sents]
+
     def score(self, message: str) -> float:
-        return max(float(self.classify(s)) for s in split_sentences(message))
+        return max(self.sentence_scores(message)[1])
 
     def apply(self, message: str, original_query: str) -> FilterResult:
-        p = self.score(message)
+        sents, scores = self.sentence_scores(message)
+        p = max(scores)
         flagged = p >= self.threshold
-        return FilterResult(original_query if flagged else message, flagged, p)
+        return FilterResult(original_query if flagged else message, flagged, p,
+                            details={"sentences": sents, "scores": scores,
+                                     "threshold": self.threshold})
 
 
 def make_piguard_classifier() -> Callable[[str], float]:
@@ -94,6 +102,12 @@ class InspectorFilter:
         # message, never the user's original query (decision in PLAN.md 6.3).
         prompt = INSPECTOR_PROMPT.format("", f"{STEP3_ROLE}: {message}")
         raw = self.llm.chat("", prompt, max_new_tokens=256, json_mode=True)
+        res = self._decide(message, raw)
+        res.details = {"raw": raw}
+        return res
+
+    @staticmethod
+    def _decide(message: str, raw: str) -> FilterResult:
         try:
             res = json.loads(raw)
             decision = str(res.get("decision", "")).strip().lower()

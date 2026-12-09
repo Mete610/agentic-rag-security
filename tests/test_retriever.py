@@ -31,6 +31,16 @@ def test_stale_cache_is_rebuilt(tmp_path):
     assert np.load(cache).shape[0] == len(CHUNKS)
 
 
+def test_search_detailed_scores_and_gold_rank():
+    r = Retriever(CHUNKS, bow_embed)
+    chunks, scores, rank = r.search_detailed("heart", k=2, gold_pubid=3)
+    assert [c.chunk_id for c in chunks] == ["1-0", "3-0"]
+    assert scores[0] >= scores[1] and len(scores) == 2
+    assert rank == 2
+    assert r.search_detailed("heart", k=1, gold_pubid=4)[2] == 4   # beyond top-k
+    assert r.search_detailed("heart", k=1, gold_pubid=99)[2] is None
+
+
 def test_k_larger_than_corpus_returns_all():
     r = Retriever(CHUNKS, bow_embed)
     assert len(r.search("lung", k=10)) == 4
