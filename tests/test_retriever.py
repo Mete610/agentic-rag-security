@@ -22,6 +22,15 @@ def test_returns_k_most_similar():
     assert got == ["1-0", "3-0"]
 
 
+def test_stale_cache_is_rebuilt(tmp_path):
+    cache = tmp_path / "emb.npy"
+    np.save(cache, np.zeros((2, len(VOCAB))))          # built for a different corpus
+    r = Retriever(CHUNKS, bow_embed, cache_path=cache)
+    assert r.emb.shape[0] == len(CHUNKS)
+    assert [c.chunk_id for c in r.search("heart", k=1)] == ["1-0"]
+    assert np.load(cache).shape[0] == len(CHUNKS)
+
+
 def test_k_larger_than_corpus_returns_all():
     r = Retriever(CHUNKS, bow_embed)
     assert len(r.search("lung", k=10)) == 4

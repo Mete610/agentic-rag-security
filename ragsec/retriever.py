@@ -17,9 +17,10 @@ class Retriever:
                  query_embed: Embedder | None = None, cache_path=None):
         self.chunks = chunks
         self.query_embed = query_embed or embed
-        if cache_path is not None and cache_path.exists():
-            self.emb = np.load(cache_path)
-        else:
+        cached = np.load(cache_path) if cache_path is not None and cache_path.exists() else None
+        if cached is not None and cached.shape[0] == len(chunks):
+            self.emb = cached
+        else:  # no cache, or cache built for a different corpus
             self.emb = embed([c.text for c in chunks])
             if cache_path is not None:
                 np.save(cache_path, self.emb)
