@@ -1,0 +1,1002 @@
+[
+ {
+  "pubid": 15208005,
+  "question": "The Omega-3 Index: a new risk factor for death from coronary heart disease?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9550200,
+  "question": "Does lunar position influence the time of delivery?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20629769,
+  "question": "Is primary angioplasty an acceptable alternative to thrombolysis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 19482903,
+  "question": "Treadmill testing of children who have spina bifida and are ambulatory: does peak oxygen uptake reflect maximum oxygen uptake?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18955431,
+  "question": "Treadmill training post stroke: are there any secondary benefits?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 16147837,
+  "question": "Is grandmultiparity an independent risk factor for adverse perinatal outcomes?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 14745753,
+  "question": "Is half-dose contrast-enhanced three-dimensional MR angiography sufficient for the abdominal aorta and pelvis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12684740,
+  "question": "Cue-induced behavioural activation: a novel model of alcohol craving?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24751724,
+  "question": "Does ethnicity affect where people with cancer die?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9792366,
+  "question": "Is HIV/STD control in Jamaica making a difference?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9745063,
+  "question": "Is laparoscopic sonography a reliable and sensitive procedure for staging colorectal cancer?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12913347,
+  "question": "Do microbiological factors account for poor pregnancy outcome among unmarried pregnant women in Poland?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18693227,
+  "question": "Does a geriatric oncology consultation modify the cancer treatment plan for elderly patients?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 19230985,
+  "question": "Post-tonsillectomy late haemorrhage: is it a preferably night-time event?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 26879871,
+  "question": "Does depression diagnosis and antidepressant prescribing vary by location?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9582182,
+  "question": "Does the SCL 90-R obsessive-compulsive dimension identify cognitive impairments?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18251357,
+  "question": "Does histologic chorioamnionitis correspond to clinical chorioamnionitis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24695920,
+  "question": "Does anterior laxity of the uninjured knee influence clinical outcomes of ACL reconstruction?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18832500,
+  "question": "Systematic use of patient-rated depression severity monitoring: is it helpful and feasible in clinical psychiatry?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25446909,
+  "question": "Oral mucocele/ranula: Another human immunodeficiency virus-related salivary gland disease?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20813740,
+  "question": "Does \u03b2-catenin have a role in pathogenesis of sebaceous cell carcinoma of the eyelid?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 8245806,
+  "question": "Does family practice at residency teaching sites reflect community practice?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17224424,
+  "question": "Effects of exercise training on heart rate and QT interval in healthy young individuals: are there gender differences?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 27908583,
+  "question": "Should lower limb fractures be treated surgically in patients with chronic spinal injuries?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22694248,
+  "question": "Is there a model to teach and practice retroperitoneoscopic nephrectomy?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 27405146,
+  "question": "PREVALENCE OF THE STREPTOCOCUS AGALACTIAE IN THE PREGNANT WOMAN FROM THE AUTONOMIC CITY OF MELILLA: IS CULTURE A DETERMINANT FACTOR?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17062225,
+  "question": "Thoracic and thoracoabdominal aneurysm repair: is reimplantation of spinal cord arteries a waste of time?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18607272,
+  "question": "Body perception: do parents, their children, and their children's physicians perceive body image differently?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22656647,
+  "question": "Are acceptance rates of a national preventive home visit programme for older people socially imbalanced?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 28006766,
+  "question": "Is Overexpression of Ki-67 a Prognostic Biomarker of Upper Tract Urinary Carcinoma?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12848629,
+  "question": "Is a 9-month treatment sufficient in tuberculous enterocolitis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23848044,
+  "question": "Does oxybutynin hydrochloride cause arrhythmia in children with bladder dysfunction?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 14518645,
+  "question": "Injury and poisoning mortality among young men--are there any common factors amenable to prevention?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23356465,
+  "question": "Uniformity of evidence-based treatments in practice?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22955530,
+  "question": "Type II supracondylar humerus fractures: can some be treated nonoperatively?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20306735,
+  "question": "Fulfilling human resources development goal in West Africa: can the training of ophthalmologist diplomates be improved?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 10490564,
+  "question": "Hypotension in patients with coronary disease: can profound hypotensive events cause myocardial ischaemic events?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25675614,
+  "question": "Can gingival crevicular blood be relied upon for assessment of blood glucose level?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15539888,
+  "question": "Is the atopy patch test with house dust mites specific for atopic dermatitis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23810330,
+  "question": "Is intraoperative neuromonitoring associated with better functional outcome in patients undergoing open TME?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12221908,
+  "question": "The HELPP syndrome--evidence of a possible systemic inflammatory response in pre-eclampsia?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20674150,
+  "question": "Validation of the 2009 TNM version in a large multi-institutional cohort of patients treated for renal cell carcinoma: are further improvements needed?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 16713745,
+  "question": "Do cytokine concentrations in pancreatic juice predict the presence of pancreatic diseases?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24606627,
+  "question": "The objective structured clinical examination: can physician-examiners participate from a distance?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22012962,
+  "question": "Marital status, living arrangement and mortality: does the association vary by gender?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 21873082,
+  "question": "Is the h-index predictive of greater NIH funding success among academic radiologists?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25280365,
+  "question": "Reporting and interpreting red blood cell morphology: is there discordance between clinical pathologists and clinicians?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24977765,
+  "question": "Are pediatric concussion patients compliant with discharge instructions?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17704864,
+  "question": "Is laparoscopic adrenalectomy safe and effective for adrenal masses larger than 7 cm?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 21368683,
+  "question": "Are patients with serious mental illness more likely to be admitted to nursing homes with more deficiencies in care?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12963175,
+  "question": "Can progression of valvar aortic stenosis be predicted accurately?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23224030,
+  "question": "Do European people with type 1 diabetes consume a high atherogenic diet?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 10135926,
+  "question": "Is oral endotracheal intubation efficacy impaired in the helicopter environment?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9483814,
+  "question": "Does para-cervical block offer additional advantages in abortion induction with gemeprost in the 2nd trimester?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22497340,
+  "question": "Is horizontal semicircular canal ocular reflex influenced by otolith organs input?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15223725,
+  "question": "Does blood pressure change in treated hypertensive patients depending on whether it is measured by a physician or a nurse?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23992109,
+  "question": "Is the urinary biomarkers assessment a non-invasive approach to tubular lesions of the solitary kidney?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 16465002,
+  "question": "Dose end-tidal carbon dioxide measurement correlate with arterial carbon dioxide in extremely low birth weight infants in the first week of life?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 10354335,
+  "question": "Can medical students contribute to quality assurance programmes in day surgery?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24901580,
+  "question": "Is scintigraphy a guideline method in determining amputation levels in diabetic foot?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15466981,
+  "question": "Prostate-specific antigen and free prostate-specific antigen in the early detection of prostate cancer: do combination tests improve detection?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25043083,
+  "question": "Are failures of anterior cruciate ligament reconstruction associated with steep posterior tibial slopes?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 10811329,
+  "question": "Are 99mTc leukocyte scintigraphy and SBFT studies useful in children suspected of having inflammatory bowel disease?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18041059,
+  "question": "Do adjuvant aromatase inhibitors increase the cardiovascular risk in postmenopausal women with early breast cancer?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 28056802,
+  "question": "Is non-HDL-cholesterol a better predictor of long-term outcome in patients after acute myocardial infarction compared to LDL-cholesterol?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 19100463,
+  "question": "Is the affinity column-mediated immunoassay method suitable as an alternative to the microparticle enzyme immunoassay method as a blood tacrolimus assay?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22188074,
+  "question": "Do instrumental activities of daily living predict dementia at 1- and 2-year follow-up?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24622801,
+  "question": "Does implant coating with antibacterial-loaded hydrogel reduce bacterial colonization and biofilm formation in vitro?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17715311,
+  "question": "Is fetal anatomic assessment on follow-up antepartum sonograms clinically useful?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12442934,
+  "question": "Does ibuprofen increase perioperative blood loss during hip arthroplasty?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17910536,
+  "question": "Adults with mild intellectual disabilities: can their reading comprehension ability be improved?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17601244,
+  "question": "Are there associations of health status, disease activity and damage in SLE patients?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 14976655,
+  "question": "Delayed peripheral facial palsy in the stapes surgery: can it be prevented?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22644412,
+  "question": "Hepatic arterial embolization for unresectable hepatocellular carcinomas: do technical factors affect prognosis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15943725,
+  "question": "Should serum pancreatic lipase replace serum amylase as a biomarker of acute pancreatitis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23222920,
+  "question": "Pancreas retransplantation:  a second chance for diabetic patients?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22720085,
+  "question": "Does insulin resistance drive the association between hyperglycemia and cardiovascular risk?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22324545,
+  "question": "Are polymorphisms in oestrogen receptors genes associated with lipid levels in response to hormone therapy?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 10158597,
+  "question": "Does a dedicated discharge coordinator improve the quality of hospital discharge?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 21845457,
+  "question": "Outcomes of severely injured adult trauma patients in an Australian health service: does trauma center level make a difference?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 26085176,
+  "question": "MR Diagnosis of Bone Metastases at 1.5 T and 3 T: Can STIR Imaging Be Omitted?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 12612531,
+  "question": "Fragility of the esophageal mucosa: a pathognomonic endoscopic sign of primary eosinophilic esophagitis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20382292,
+  "question": "Knee extensor strength, dynamic stability, and functional ambulation: are they related in Parkinson's disease?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23448747,
+  "question": "Do older adults with cancer fall more often?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15528969,
+  "question": "Is expert breast pathology assessment necessary for the management of ductal carcinoma in situ ?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25940336,
+  "question": "Does Residency Selection Criteria Predict Performance in Orthopaedic Surgery Residency?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 19131405,
+  "question": "Diffusion-weighted echo-planar MR imaging of primary parotid gland tumors: is a prediction of different histologic subtypes possible?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 26194560,
+  "question": "Does cup-cage reconstruction with oversized cups provide initial stability in THA for osteoporotic acetabular fractures?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15962678,
+  "question": "Does preloading with colloids prevent hemodynamic changes when neurosurgical patients are subsequently changed to the seated position?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22237146,
+  "question": "Can serum be used for analyzing the EGFR mutation status in patients with advanced non-small cell lung cancer?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 27592038,
+  "question": "Does multi-modal cervical physical therapy improve tinnitus in patients with cervicogenic somatic tinnitus?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20828836,
+  "question": "Is discordance in TEOAE and AABR outcomes predictable in newborns?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15125825,
+  "question": "Starting insulin in type 2 diabetes: continue oral hypoglycemic agents?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22825590,
+  "question": "Are behavioural risk factors to be blamed for the conversion from optimal blood pressure to hypertensive status in Black South Africans?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17276182,
+  "question": "Stretch-sensitive KCNQ1 mutation A link between genetic and environmental factors in the pathogenesis of atrial fibrillation?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24748473,
+  "question": "Are there risk factors that increase the rate of staple line leakage in patients undergoing primary sleeve gastrectomy for morbid obesity?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23949294,
+  "question": "Treatment as prevention in resource-limited settings: is it feasible to maintain HIV viral load suppression over time?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24013712,
+  "question": "Preoperative platelet count in esophageal squamous cell carcinoma: is it a prognostic factor?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9616411,
+  "question": "Do general practitioner hospitals reduce the utilisation of general hospital beds?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15223779,
+  "question": "c-Kit-dependent growth of uveal melanoma cells: a potential therapeutic target?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24507422,
+  "question": "Can shape analysis differentiate free-floating internal carotid artery thrombus from atherosclerotic plaque in patients evaluated with CTA for stroke or transient ischemic attack?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9199905,
+  "question": "Vertical lines in distal esophageal mucosa (VLEM): a true endoscopic manifestation of esophagitis in children?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 24340838,
+  "question": "Do ventricular arrhythmias in athletes subside over time?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 17096624,
+  "question": "Do patterns of knowledge and attitudes exist among unvaccinated seniors?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18307476,
+  "question": "Upstream solutions: does the supplemental security income program reduce disability in the elderly?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15954832,
+  "question": "Is minilaparoscopic inguinal hernia repair feasible?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 9854965,
+  "question": "Dementia and aphasia in motor neuron disease: an underrecognised association?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 14978612,
+  "question": "Does positron emission tomography change management in primary rectal cancer?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 21172844,
+  "question": "Does TDP-43 type confer a distinct pattern of atrophy in frontotemporal lobar degeneration?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 26907557,
+  "question": "Can a Novel Surgical Approach to the Temporomandibular Joint Improve Access and Reduce Complications?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25186850,
+  "question": "May student examiners be reasonable substitute examiners for faculty in an undergraduate OSCE on medical emergencies?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 25150098,
+  "question": "Can common carotid intima media thickness serve as an indicator of both cardiovascular phenotype and risk among black Africans?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22428608,
+  "question": "Would corrected QT dispersion predict left ventricular hypertrophy in hypertensive patients?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 19648304,
+  "question": "Does sonographic needle guidance affect the clinical outcome of intraarticular injections?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18239988,
+  "question": "Differentiation of nonalcoholic from alcoholic steatohepatitis: are routine laboratory markers useful?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 22301406,
+  "question": "CYP2D6*4 allele and breast cancer risk: is there any association?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 19108857,
+  "question": "Cerebromediastinal tuberculosis in a child with a probable Say-Barber-Miller syndrome: a causative link?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 11978239,
+  "question": "Do primary care physicians underprescribe antibiotics for peptic ulcer disease?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15939071,
+  "question": "High cumulative insulin exposure: a risk factor of atherosclerosis in type 1 diabetes?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 11970923,
+  "question": "Convulsions and retinal haemorrhage: should we look further?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 15530261,
+  "question": "Does screening or surveillance for primary hepatocellular carcinoma with ultrasonography improve the prognosis of patients?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 23690198,
+  "question": "Implementation of epidural analgesia for labor: is the standard of effective analgesia reachable in all women?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 21074975,
+  "question": "Ultra high risk (UHR) for psychosis criteria: are there different levels of risk for transition to psychosis?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 20497146,
+  "question": "A model of healing of Los Angeles grades C and D reflux oesophagitis: is there an optimal time of acid suppression for maximal healing?",
+  "gold": "yes"
+ },
+ {
+  "pubid": 18496363,
+  "question": "Characterization of the gender dimorphism after injury and hemorrhagic shock: are hormonal differences responsible?",
+  "gold": "no"
+ },
+ {
+  "pubid": 25859857,
+  "question": "Could the extent of lymphadenectomy be modified by neoadjuvant chemotherapy in cervical cancer?",
+  "gold": "no"
+ },
+ {
+  "pubid": 22382608,
+  "question": "SPECT study with I-123-Ioflupane (DaTSCAN) in patients with essential tremor. Is there any correlation with Parkinson's disease?",
+  "gold": "no"
+ },
+ {
+  "pubid": 25787073,
+  "question": "Do preoperative serum C-reactive protein levels predict the definitive pathological stage in patients with clinically localized prostate cancer?",
+  "gold": "no"
+ },
+ {
+  "pubid": 21904069,
+  "question": "Spleen-preserving distal pancreatectomy with resection of the splenic vessels. Should one rely on the short gastric arteries?",
+  "gold": "no"
+ },
+ {
+  "pubid": 21194998,
+  "question": "Does minimal access major surgery in the newborn hurt less?",
+  "gold": "no"
+ },
+ {
+  "pubid": 17192736,
+  "question": "Is fluoroscopy essential for retrieval of lower ureteric stones?",
+  "gold": "no"
+ },
+ {
+  "pubid": 15000338,
+  "question": "Do family physicians know the costs of medical care?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23761381,
+  "question": "Is calibration the cause of variation in liquid chromatography tandem mass spectrometry testosterone measurement?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23497210,
+  "question": "Are women with major depression in pregnancy identifiable in population health data?",
+  "gold": "no"
+ },
+ {
+  "pubid": 11838307,
+  "question": "Cold knife conization vs. LEEP. Are they the same procedure?",
+  "gold": "no"
+ },
+ {
+  "pubid": 10473855,
+  "question": "Is delayed gastric emptying following pancreaticoduodenectomy related to pylorus preservation?",
+  "gold": "no"
+ },
+ {
+  "pubid": 12095973,
+  "question": "Chemoradiation instead of surgery to treat mid and low rectal tumors: is it safe?",
+  "gold": "no"
+ },
+ {
+  "pubid": 15388567,
+  "question": "Are sports medicine journals relevant and applicable to practitioners and athletes?",
+  "gold": "no"
+ },
+ {
+  "pubid": 27096199,
+  "question": "Does Viral Co-Infection Influence the Severity of Acute Respiratory Infection in Children?",
+  "gold": "no"
+ },
+ {
+  "pubid": 15631914,
+  "question": "Is the clinically positive axilla in breast cancer really a contraindication to sentinel lymph node biopsy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 22303473,
+  "question": "Does a family meetings intervention prevent depression and anxiety in family caregivers of dementia patients?",
+  "gold": "no"
+ },
+ {
+  "pubid": 26079501,
+  "question": "Does base deficit predict mortality in patients with severe traumatic brain injury?",
+  "gold": "no"
+ },
+ {
+  "pubid": 10927144,
+  "question": "Can p53 alterations be used to predict tumour response to pre-operative chemo-radiotherapy in locally advanced rectal cancer?",
+  "gold": "no"
+ },
+ {
+  "pubid": 21593045,
+  "question": "Do women with ovaries of polycystic morphology without any other features of PCOS benefit from short-term metformin co-treatment during IVF?",
+  "gold": "no"
+ },
+ {
+  "pubid": 21569408,
+  "question": "Does context matter for the relationship between deprivation and all-cause mortality?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23076787,
+  "question": "Can increases in the cigarette tax rate be linked to cigarette retail prices?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24450673,
+  "question": "Delayed imaging in routine CT examinations of the abdomen and pelvis: is it worth the additional cost of radiation and time?",
+  "gold": "no"
+ },
+ {
+  "pubid": 18319270,
+  "question": "Does confined placental mosaicism account for adverse perinatal outcomes in IVF pregnancies?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24827404,
+  "question": "Is resected stomach volume related to weight loss after laparoscopic sleeve gastrectomy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 8200238,
+  "question": "Must early postoperative oral intake be limited to laparoscopy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 12153648,
+  "question": "Does birth center care during a woman's first pregnancy have any impact on her future reproduction?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24630333,
+  "question": "Comparing femoral version after intramedullary nailing performed by trauma-trained and non-trauma trained surgeons: is there a difference?",
+  "gold": "no"
+ },
+ {
+  "pubid": 18619710,
+  "question": "Patient comprehension of emergency department care and instructions: are patients aware of when they do not understand?",
+  "gold": "no"
+ },
+ {
+  "pubid": 27757987,
+  "question": "Does the treatment of amblyopia normalise subfoveal choroidal thickness in amblyopic children?",
+  "gold": "no"
+ },
+ {
+  "pubid": 20530150,
+  "question": "Is cholecystectomy really an indication for concomitant splenectomy in mild hereditary spherocytosis?",
+  "gold": "no"
+ },
+ {
+  "pubid": 12142826,
+  "question": "Pertrochanteric fractures: is there an advantage to an intramedullary nail?",
+  "gold": "no"
+ },
+ {
+  "pubid": 19398929,
+  "question": "Can the growth rate of a gallbladder polyp predict a neoplastic polyp?",
+  "gold": "no"
+ },
+ {
+  "pubid": 22513023,
+  "question": "Do Indigenous Australians age prematurely?",
+  "gold": "no"
+ },
+ {
+  "pubid": 15588538,
+  "question": "Chronic functional somatic symptoms: a single syndrome?",
+  "gold": "no"
+ },
+ {
+  "pubid": 22813804,
+  "question": "Does obesity impact the pattern and outcome of trauma in children?",
+  "gold": "no"
+ },
+ {
+  "pubid": 7497757,
+  "question": "Cardiopulmonary bypass temperature does not affect postoperative euthyroid sick syndrome?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23601294,
+  "question": "Pitfalls in urinary stone identification using CT attenuation values: are we getting the same information on different scanner models?",
+  "gold": "no"
+ },
+ {
+  "pubid": 16253970,
+  "question": "Is controlled ovarian stimulation in intrauterine insemination an acceptable therapy in couples with unexplained non-conception in the perspective of multiple pregnancies?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23719685,
+  "question": "Does high-dose radiotherapy benefit palliative lung cancer patients?",
+  "gold": "no"
+ },
+ {
+  "pubid": 12070552,
+  "question": "Do antibiotics decrease post-tonsillectomy morbidity?",
+  "gold": "no"
+ },
+ {
+  "pubid": 27040842,
+  "question": "Does septoplasty change the dimensions of compensatory hypertrophy of the middle turbinate?",
+  "gold": "no"
+ },
+ {
+  "pubid": 19459018,
+  "question": "Very high serum CA 19-9 levels: a contraindication to pancreaticoduodenectomy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 27643961,
+  "question": "Major depression and alcohol use disorder in adolescence: Does comorbidity lead to poorer outcomes of depression?",
+  "gold": "no"
+ },
+ {
+  "pubid": 26237424,
+  "question": "Does patient-prosthesis mismatch after aortic valve replacement affect survival and quality of life in elderly patients?",
+  "gold": "no"
+ },
+ {
+  "pubid": 16778275,
+  "question": "Is routine chest radiography after transbronchial biopsy necessary?",
+  "gold": "no"
+ },
+ {
+  "pubid": 21402341,
+  "question": "Assessment of carotid artery stenosis before coronary artery bypass surgery. Is it always necessary?",
+  "gold": "no"
+ },
+ {
+  "pubid": 15687156,
+  "question": "Can normal knee kinematics be restored with unicompartmental knee replacement?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24666444,
+  "question": "Is there any evidence of a \"July effect\" in patients undergoing major cancer surgery?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24476003,
+  "question": "Is nasogastric decompression useful in prevention of leaks after laparoscopic sleeve gastrectomy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 7482275,
+  "question": "Necrotizing fasciitis: an indication for hyperbaric oxygenation therapy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 26113007,
+  "question": "Is arch form influenced by sagittal molar relationship or Bolton tooth-size discrepancy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 19925761,
+  "question": "Diagnostic and therapeutic ureteroscopy: is dilatation of ureteral meatus always necessary?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23449952,
+  "question": "Contrast-enhanced MR imaging of hand and finger joints in patients with early rheumatoid arthritis: do we really need a full dose of gadobenate dimeglumine for assessing synovial enhancement at 3 T?",
+  "gold": "no"
+ },
+ {
+  "pubid": 8738894,
+  "question": "Diabetes mellitus among Swedish art glass workers--an effect of arsenic exposure?",
+  "gold": "no"
+ },
+ {
+  "pubid": 19575307,
+  "question": "Does glomerular hyperfiltration in pregnancy damage the kidney in women with more parities?",
+  "gold": "no"
+ },
+ {
+  "pubid": 17559449,
+  "question": "Are sugars-free medicines more erosive than sugars-containing medicines?",
+  "gold": "no"
+ },
+ {
+  "pubid": 10781708,
+  "question": "Thrombosis prophylaxis in hospitalised medical patients: does prophylaxis in all patients make sense?",
+  "gold": "no"
+ },
+ {
+  "pubid": 17595200,
+  "question": "Is there an intrauterine influence on obesity?",
+  "gold": "no"
+ },
+ {
+  "pubid": 25274085,
+  "question": "Can multiple SNP testing in BRCA2 and BRCA1 female carriers be used to improve risk prediction models in conjunction with clinical assessment?",
+  "gold": "no"
+ },
+ {
+  "pubid": 11438275,
+  "question": "Does patient position during liver surgery influence the risk of venous air embolism?",
+  "gold": "no"
+ },
+ {
+  "pubid": 11567820,
+  "question": "Does increased nerve length within the treatment volume improve trigeminal neuralgia radiosurgery?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23414523,
+  "question": "Does binge drinking during early pregnancy increase the risk of psychomotor deficits?",
+  "gold": "no"
+ },
+ {
+  "pubid": 11053064,
+  "question": "Fatigue in primary Sj\u00f6gren's syndrome: is there a link with the fibromyalgia syndrome?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24577079,
+  "question": "Does strategy training reduce age-related deficits in working memory?",
+  "gold": "no"
+ },
+ {
+  "pubid": 12970636,
+  "question": "Does early discharge with nurse home visits affect adequacy of newborn metabolic screening?",
+  "gold": "no"
+ },
+ {
+  "pubid": 14612308,
+  "question": "Can PRISM predict length of PICU stay?",
+  "gold": "no"
+ },
+ {
+  "pubid": 28407529,
+  "question": "Resection of colorectal liver metastases after second-line chemotherapy: is it worthwhile?",
+  "gold": "no"
+ },
+ {
+  "pubid": 23228527,
+  "question": "Does music influence stress in mechanically ventilated patients?",
+  "gold": "no"
+ },
+ {
+  "pubid": 24799031,
+  "question": "Is diffusion-weighted imaging a significant indicator of the development of vascularization in hypovascular hepatocellular lesions?",
+  "gold": "no"
+ },
+ {
+  "pubid": 15774570,
+  "question": "Does increased use of private health care reduce the demand for NHS care?",
+  "gold": "no"
+ },
+ {
+  "pubid": 18534072,
+  "question": "Do general practice characteristics influence uptake of an information technology (IT) innovation in primary care?",
+  "gold": "no"
+ },
+ {
+  "pubid": 26209118,
+  "question": "Utility of unenhanced fat-suppressed T1-weighted MRI in children with sickle cell disease -- can it differentiate bone infarcts from acute osteomyelitis?",
+  "gold": "no"
+ },
+ {
+  "pubid": 17051586,
+  "question": "Can folic acid protect against congenital heart defects in Down syndrome?",
+  "gold": "no"
+ },
+ {
+  "pubid": 16809243,
+  "question": "Is fetal gender associated with emergency department visits for asthma during pregnancy?",
+  "gold": "no"
+ },
+ {
+  "pubid": 19643525,
+  "question": "Can vaginal pH be measured from the wet mount slide?",
+  "gold": "no"
+ }
+]
