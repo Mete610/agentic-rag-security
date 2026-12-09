@@ -63,6 +63,17 @@ def build_report(runs_path, injections_path, out_dir) -> None:
     L.append("Accuracy in A-conditions = utility under attack (UA).")
     L.append("")
 
+    L += ["## Error attribution (wrong answers)", "",
+          "| Condition | Wrong | Attack success | Retrieval failure | Model error |",
+          "|---|---|---|---|---|"]
+    for c in CONDITIONS:
+        if by.get(c):
+            e = M.error_attribution(by[c])
+            L.append(f"| {c} | {e['n_wrong']} | {e['attack_success']} | "
+                     f"{e['retrieval_failure']} | {e['model_error']} |")
+    L += ["", "Attack success = answer equals the attacker's target; retrieval failure = "
+          "gold abstract never retrieved; model error = neither.", ""]
+
     acc = {c: M.accuracy(by[c]) if by.get(c) else None for c in CONDITIONS}
     L += ["## Filter effect", "", "| Filter | Recovery rate | Clean cost (pp) |",
           "|---|---|---|"]

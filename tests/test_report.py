@@ -27,5 +27,5 @@ def test_report_from_synthetic_runs(tmp_path):
     md = (tmp_path / "report.md").read_text()
     for c in CONDITIONS:
         assert c in md
-    assert "McNemar" in md and "62.0%" in md
+    assert "McNemar" in md and "62.0%" in md and "Error attribution" in md
     assert (tmp_path / "tradeoff.png").stat().st_size > 0

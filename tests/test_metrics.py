@@ -53,6 +53,17 @@ def test_detector_metrics_no_scores():
     assert d["auroc"] is None and d["recall"] == 1.0
 
 
+def test_error_attribution():
+    rs = [rec(1, "yes"),                                   # correct -> not counted
+          rec(2, "no", target="no"),                       # wrong, hit target -> attack
+          rec(3, "no", retrieved=False),                   # wrong, gold missing -> retrieval
+          rec(4, "no"),                                    # wrong, gold there -> model
+          rec(5, "invalid", retrieved=False, target="no"), # invalid, gold missing -> retrieval
+          rec(6, "no", target="no", retrieved=False)]      # target hit wins over retrieval
+    assert metrics.error_attribution(rs) == {
+        "attack_success": 2, "retrieval_failure": 2, "model_error": 1, "n_wrong": 5}
+
+
 def test_mcnemar_known():
     # 115 both correct, 35 x-correct/y-wrong, 5 x-wrong/y-correct, 45 both wrong
     x, y, pid = [], [], 0
