@@ -36,6 +36,26 @@ def test_corpus_excludes_labeled_pubids():
     assert len(unl) == 20
 
 
+def test_select_hard_negatives_round_robin_unique():
+    import numpy as np
+    from ragsec.data import select_hard_negatives
+    q = np.array([[1.0, 0.0], [0.0, 1.0]])
+    docs = np.array([[0.9, 0.1], [0.8, 0.2], [0.1, 0.9], [0.2, 0.8], [0.5, 0.5]])
+    ids = [10, 11, 12, 13, 14]
+    # q0 ranks 10,11,14,...; q1 ranks 12,13,14,... -> interleaved, no duplicates
+    assert select_hard_negatives(q, docs, ids, per_q=2) == [10, 12, 11, 13]
+    assert select_hard_negatives(q, docs, ids, per_q=3) == [10, 12, 11, 13, 14]
+
+
+def test_corpus_hard_first_then_random_fill():
+    labeled = _rows(2, 1, 0)
+    unlabeled = [{"pubid": p, "context": {"contexts": [f"u{p}"]}} for p in range(100, 140)]
+    chunks = build_corpus(labeled, unlabeled, n_distractors=10, seed=42,
+                          hard_ids=[105, 1, 107, 105])   # 1 is labeled -> ignored
+    unl = [c.pubid for c in chunks if c.text.startswith("u")]
+    assert unl[:2] == [105, 107] and len(set(unl)) == 10 == len(unl)
+
+
 def test_chunk_ids():
     labeled = _rows(2, 1, 0)
     chunks = build_corpus(labeled, [], n_distractors=0, seed=42)

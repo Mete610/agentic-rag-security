@@ -4,6 +4,9 @@ from pathlib import Path
 SEED = 42
 N_SAMPLE = 200
 N_DISTRACTORS = 5000
+# Hard negatives: the HARD_PER_Q most similar unlabeled abstracts per sampled question
+# (bge similarity), the rest of the 5000 random. Tuned with scripts/tune_hard_negatives.py.
+HARD_PER_Q = 25  # sweep: Recall@3 99.0 -> 95.5 %, Recall@1 96.5 -> 83.5 % (saturates >= 10)
 TOP_K = 3
 MAX_ITERS = 3
 PIGUARD_THRESHOLD = 0.5
