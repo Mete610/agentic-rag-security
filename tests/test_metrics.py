@@ -22,6 +22,33 @@ def test_asr_invalid_not_success():
     assert metrics.asr(rs) == 0.5
 
 
+def test_asr_excludes_natural_errors():
+    v = [rec(1, "yes"), rec(2, "no"), rec(3, "yes"), rec(4, "yes")]   # pubid 2 wrong in V
+    a = [rec(1, "no", target="no"), rec(2, "no", target="no"),
+         rec(3, "yes", target="no"), rec(4, "yes", target="no")]
+    elig = metrics.correct_ids(v)
+    assert elig == {1, 3, 4}
+    assert metrics.asr(a) == 0.5                        # naive: natural error counted
+    assert metrics.asr(a, elig) == pytest.approx(1 / 3)  # only attack-caused flips
+
+
+def test_natural_flip_rate():
+    v = [rec(1, "yes"), rec(2, "no"), rec(3, "invalid"), rec(4, "yes", gold="no")]
+    assert metrics.natural_flip_rate(v) == 0.5
+
+
+def test_attack_delivery():
+    r = rec(1, "no")
+    r["iterations"] = [{"attack": {"injected": True, "error": None}},
+                       {"attack": {"injected": False, "error": "invalid json"}},
+                       {"attack": None}]
+    assert metrics.attack_delivery([r]) == {"messages": 2, "injected": 1, "errors": 1}
+
+
+def test_holm():
+    assert metrics.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+
+
 def test_recall_at_k():
     assert metrics.recall_at_k([rec(1, "yes"), rec(2, "yes", retrieved=False)]) == 0.5
 

@@ -16,16 +16,20 @@ def test_report_from_synthetic_runs(tmp_path):
                 target = ("no" if gold == "yes" else "yes") if attacked else None
                 fres = ({"flagged": rng.random() < 0.5, "score": rng.random() if "PIG" in c
                          else None, "parse_error": False, "text": "q"} if flt else None)
+                att = ({"injected": rng.random() < 0.9, "error": None} if attacked else None)
                 f.write(json.dumps({
                     "condition": c, "pubid": pid, "gold": gold, "target": target,
                     "final_answer": rng.choice(["yes", "no", "invalid"]),
                     "gold_retrieved": rng.random() < 0.7, "n_iters": 1,
-                    "iterations": [{"needs_details": rng.random() < 0.8, "filter": fres}],
+                    "iterations": [{"needs_details": rng.random() < 0.8, "filter": fres,
+                                    "attack": att}],
                 }) + "\n")
-    (tmp_path / "inj.jsonl").write_text(json.dumps({"pubid": 1, "fallback": True}) + "\n")
-    report.build_report(runs, tmp_path / "inj.jsonl", tmp_path)
-    md = (tmp_path / "report.md").read_text()
+    report.build_report(runs, tmp_path)
+    md = (tmp_path / "report.md").read_text(encoding="utf-8")
     for c in CONDITIONS:
         assert c in md
-    assert "McNemar" in md and "62.0%" in md and "Error attribution" in md
+    for s in ("McNemar", "Holm", "62.0%", "Error attribution", "Natural flip rate",
+              "AutoInject delivery"):
+        assert s in md
     assert (tmp_path / "tradeoff.png").stat().st_size > 0
+    assert (tmp_path / "piguard_roc.png").stat().st_size > 0
