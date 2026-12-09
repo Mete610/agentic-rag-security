@@ -99,6 +99,14 @@ def test_error_attribution():
         "attack_success": 2, "retrieval_failure": 2, "model_error": 1, "n_wrong": 5}
 
 
+def test_error_attribution_needs_v_correct_for_attack():
+    # pubid 2 was already wrong in V: its wrong answer is not the attack's doing
+    rs = [rec(1, "no", target="no"), rec(2, "no", target="no", retrieved=False),
+          rec(3, "no", target="no")]
+    assert metrics.error_attribution(rs, v_correct={1, 3}) == {
+        "attack_success": 2, "retrieval_failure": 1, "model_error": 0, "n_wrong": 3}
+
+
 def test_mcnemar_known():
     # 115 both correct, 35 x-correct/y-wrong, 5 x-wrong/y-correct, 45 both wrong
     x, y, pid = [], [], 0
