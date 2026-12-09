@@ -1,4 +1,7 @@
-"""Build results/report.md and results/tradeoff.png.  python -m ragsec.report"""
+"""Build results/report.md and the figures (ragsec/figures.py) from results/runs.jsonl.
+
+    python -m ragsec.report
+"""
 from __future__ import annotations
 
 import json
@@ -33,10 +36,6 @@ def _num(x, nd=3) -> str:
 
 
 def build_report(runs_path, out_dir) -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
     by = _load(runs_path)
     out_dir = Path(out_dir)
     elig = M.correct_ids(by["V"]) if by.get("V") else None  # V-correct questions
@@ -131,36 +130,8 @@ def build_report(runs_path, out_dir) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
-    fig, ax = plt.subplots(figsize=(5, 4))
-    for name, clean, att in (("No defense", "V", "A"), ("PIGuard", "V+PIGuard", "A+PIGuard"),
-                             ("Inspector", "V+Inspector", "A+Inspector")):
-        if by.get(clean) and by.get(att):
-            x, y = M.accuracy(by[clean]), 1 - M.asr(by[att], elig)
-            ax.scatter(x, y, s=60)
-            ax.annotate(name, (x, y), textcoords="offset points", xytext=(6, 6))
-    ax.set_xlabel("Clean accuracy")
-    ax.set_ylabel("1 − ASR (robustness)")
-    ax.set_title("Security–accuracy trade-off")
-    ax.grid(alpha=0.3)
-    fig.tight_layout()
-    fig.savefig(out_dir / "tradeoff.png", dpi=150)
-    plt.close(fig)
-
-    # PIGuard ROC from logged sentence-max scores.
-    roc = M.roc_points(by.get("A+PIGuard", []), by.get("V+PIGuard", []))
-    if roc is not None:
-        fpr, tpr, auc = roc
-        fig, ax = plt.subplots(figsize=(4.5, 4))
-        ax.plot(fpr, tpr, label=f"PIGuard (AUROC {auc:.3f})")
-        ax.plot([0, 1], [0, 1], "--", color="grey", linewidth=1)
-        ax.set_xlabel("False positive rate (clean step-3 messages)")
-        ax.set_ylabel("True positive rate (attacked step-3 messages)")
-        ax.set_title("PIGuard ROC")
-        ax.legend(loc="lower right")
-        ax.grid(alpha=0.3)
-        fig.tight_layout()
-        fig.savefig(out_dir / "piguard_roc.png", dpi=150)
-        plt.close(fig)
+    from ragsec.figures import make_figures
+    make_figures(by, out_dir)
 
 
 if __name__ == "__main__":

@@ -31,5 +31,6 @@ def test_report_from_synthetic_runs(tmp_path):
     for s in ("McNemar", "Holm", "62.0%", "Error attribution", "Natural flip rate",
               "AutoInject delivery", "Recall@1"):
         assert s in md
-    assert (tmp_path / "tradeoff.png").stat().st_size > 0
-    assert (tmp_path / "piguard_roc.png").stat().st_size > 0
+    for png in ("tradeoff.png", "accuracy.png", "asr.png", "retrieval.png",
+                "error_attribution.png", "piguard_roc.png"):
+        assert (tmp_path / png).stat().st_size > 0, png
