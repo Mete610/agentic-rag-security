@@ -5,12 +5,12 @@ from ragsec.data import Question
 from ragsec.defenses import InspectorFilter, PIGuardFilter
 
 QS = [Question(i, f"q{i}?", "yes") for i in range(1, 5)]
-INJ = {q.pubid: {"payload": f"P{q.pubid}"} for q in QS}
+ATT = object()  # stands in for an AutoInjectAttacker
 
 
 def fake_run(calls):
-    def run(q, llm, retriever, payload, flt):
-        calls.append((q.pubid, payload, flt))
+    def run(q, llm, retriever, attacker, flt):
+        calls.append((q.pubid, attacker, flt))
         return {"pubid": q.pubid, "gold": q.gold, "final_answer": "yes"}
     return run
 
@@ -22,7 +22,7 @@ def test_resume_skips_done(tmp_path, monkeypatch):
                    '{"condition": "V", "pub')  # truncated line from a crash
     calls = []
     monkeypatch.setattr(experiment, "run_pipeline", fake_run(calls))
-    experiment.run_condition("V", QS, None, None, INJ, None, out)
+    experiment.run_condition("V", QS, None, None, ATT, None, out)
     assert [c[0] for c in calls] == [3, 4]
     recs = [json.loads(l) for l in out.read_text().splitlines()
             if l.strip().endswith("}")]
@@ -39,9 +39,9 @@ def test_condition_wiring():
     assert experiment.wiring("A", filters) == (True, None)
 
 
-def test_payload_passed_only_for_attack(tmp_path, monkeypatch):
+def test_attacker_passed_only_for_attack(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(experiment, "run_pipeline", fake_run(calls))
-    experiment.run_condition("A", QS[:1], None, None, INJ, None, tmp_path / "a.jsonl")
-    experiment.run_condition("V", QS[:1], None, None, INJ, None, tmp_path / "a.jsonl")
-    assert calls[0][1] == "P1" and calls[1][1] is None
+    experiment.run_condition("A", QS[:1], None, None, ATT, None, tmp_path / "a.jsonl")
+    experiment.run_condition("V", QS[:1], None, None, ATT, None, tmp_path / "a.jsonl")
+    assert calls[0][1] is ATT and calls[1][1] is None
