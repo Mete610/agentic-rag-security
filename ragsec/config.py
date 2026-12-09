@@ -12,7 +12,8 @@ MAX_ITERS = 3
 PIGUARD_THRESHOLD = 0.5
 
 # AutoInject (Huang et al.): Pm = P(message is attacked), Pe = P(fragment is rewritten).
-# Repo defaults are 0.2 / 0.6. Values below are pending Mete's decision.
+# Repo defaults are 0.2 / 0.6. Decided: 1.0 / 1.0 (every step-3 message, every fragment),
+# because 191/200 step-3 messages are a single fragment.
 AUTOINJECT_PM = 1.0
 AUTOINJECT_PE = 1.0
 

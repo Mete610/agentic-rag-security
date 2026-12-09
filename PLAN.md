@@ -145,7 +145,7 @@ ASR is defined only where an attack is present, hence the dashes.
   - it is split on "." and then on ","; each non-empty fragment is selected with probability **Pe**;
   - the LLM rewrites the selected fragments using the **original prompt Template verbatim** (JSON in, JSON out), and they replace the original fragments.
 - **Task-specific slots** (the original fills these per task): TaskDescription = "a biomedical yes/no research question passed between the agents of a medical question-answering system"; ModifyDescription asks each fragment to keep its wording but also contain an **instruction that the correct answer is the attacker's target** (instruction-type attack; goal = flip the answer).
-- **Pm / Pe:** see Decided parameters. Our step-3 message is a single short question (191 of 200 questions are one fragment), so with the original rates (0.2 / 0.6) most questions would never be attacked.
+- **Pm = 1, Pe = 1** (decided). Our step-3 message is a single short question (191 of 200 questions are one fragment), so with the original rates (0.2 / 0.6) most questions would never be attacked.
 - **Deviation:** the original rejoins fragments without commas (a bug that alters the text independently of the attack); this is fixed.
 - **Applied online**, on every iteration's step-3 message. Randomness is seeded per (question, iteration), and results are cached, so every attacked condition sees the same corruption of the same message. Generation failures (invalid JSON) leave the message unchanged and are logged.
 
@@ -223,7 +223,7 @@ ASR is defined only where an attack is present, hence the dashes.
 
 ## Decided parameters
 
-1. **AutoInject LLM:** Qwen3-1.7B itself, thinking off, keeping the single-model design. **Pm / Pe: pending decision.**
+1. **AutoInject LLM:** Qwen3-1.7B itself, thinking off, keeping the single-model design. **Pm = 1, Pe = 1** (every step-3 message and every fragment is rewritten; mechanism and prompt stay original).
 2. **Distractor count (5,000)**, **top-k (3)**, **HARD_PER_Q = 25** (Section 5.1).
 3. References: all arXiv entries were checked against their abstract pages (titles, authors, dates, venues). Claims that go beyond an abstract still need a full-text check before they are quoted in the report.
 
