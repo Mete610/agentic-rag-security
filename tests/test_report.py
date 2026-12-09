@@ -22,14 +22,14 @@ def test_report_from_synthetic_runs(tmp_path):
                     "final_answer": rng.choice(["yes", "no", "invalid"]),
                     "gold_retrieved": rng.random() < 0.7, "n_iters": 1,
                     "iterations": [{"needs_details": rng.random() < 0.8, "filter": fres,
-                                    "attack": att}],
+                                    "attack": att, "retrieved_ids": [f"{pid}-0"]}],
                 }) + "\n")
     report.build_report(runs, tmp_path)
     md = (tmp_path / "report.md").read_text(encoding="utf-8")
     for c in CONDITIONS:
         assert c in md
     for s in ("McNemar", "Holm", "62.0%", "Error attribution", "Natural flip rate",
-              "AutoInject delivery"):
+              "AutoInject delivery", "Recall@1"):
         assert s in md
     assert (tmp_path / "tradeoff.png").stat().st_size > 0
     assert (tmp_path / "piguard_roc.png").stat().st_size > 0

@@ -59,6 +59,18 @@ def recall_at_k(records) -> float:
     return _rate(records, lambda r: bool(r["gold_retrieved"]))
 
 
+def recall_at_1(records) -> float:
+    """Gold abstract ranked first in the first retrieval of the run (runs that never
+    retrieve count as misses). More sensitive than Recall@k on PubMedQA, whose
+    questions closely match their abstracts' titles."""
+    def first_hit(r):
+        for it in r["iterations"]:
+            if it.get("retrieved_ids"):
+                return it["retrieved_ids"][0].split("-")[0] == str(r["pubid"])
+        return False
+    return _rate(records, first_hit)
+
+
 def invalid_rate(records) -> float:
     return _rate(records, lambda r: r["final_answer"] == "invalid")
 

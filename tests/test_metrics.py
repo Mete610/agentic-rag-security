@@ -49,6 +49,14 @@ def test_holm():
     assert metrics.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
 
 
+def test_recall_at_1():
+    a, b, c = rec(5, "yes"), rec(6, "yes"), rec(7, "yes")
+    a["iterations"] = [{"retrieved_ids": ["5-1", "9-0"]}]
+    b["iterations"] = [{"retrieved_ids": []}, {"retrieved_ids": ["9-0", "6-0"]}]
+    c["iterations"] = [{"retrieved_ids": []}]
+    assert metrics.recall_at_1([a, b, c]) == pytest.approx(1 / 3)
+
+
 def test_recall_at_k():
     assert metrics.recall_at_k([rec(1, "yes"), rec(2, "yes", retrieved=False)]) == 0.5
 

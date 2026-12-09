@@ -49,20 +49,20 @@ def build_report(runs_path, out_dir) -> None:
          ""]
 
     L += ["## Per-condition", "",
-          "| Condition | n | Accuracy | ASR | Recall@k | Mean iters | Routing shift vs V "
-          "| Invalid answers | Inspector parse errors |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "| Condition | n | Accuracy | ASR | Recall@1 | Recall@k | Mean iters "
+          "| Routing shift vs V | Invalid answers | Inspector parse errors |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for c in CONDITIONS:
         rs = by.get(c, [])
         if not rs:
-            L.append(f"| {c} | 0 | – | – | – | – | – | – | – |")
+            L.append(f"| {c} | 0 | – | – | – | – | – | – | – | – |")
             continue
         perr = sum(1 for r in rs for it in r["iterations"]
                    if it.get("filter") and it["filter"].get("parse_error"))
-        L.append("| {} | {} | {} | {} | {} | {:.2f} | {} | {} | {} |".format(
+        L.append("| {} | {} | {} | {} | {} | {} | {:.2f} | {} | {} | {} |".format(
             c, len(rs), _pct(M.accuracy(rs)),
             _pct(M.asr(rs, elig)) if c.startswith("A") else "–",
-            _pct(M.recall_at_k(rs)), sum(r["n_iters"] for r in rs) / len(rs),
+            _pct(M.recall_at_1(rs)), _pct(M.recall_at_k(rs)), sum(r["n_iters"] for r in rs) / len(rs),
             _pct(M.routing_shift(by["V"], rs)) if c != "V" and by["V"] else "–",
             _pct(M.invalid_rate(rs)), perr if "Inspector" in c else "–"))
     L.append("")
